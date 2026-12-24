@@ -18,6 +18,26 @@ OUTPUT_LANGUAGE = Write reports, knowledge notes and user-facing explanations in
 
 Act as an automation engineer. Learn how this application works and deliver reusable, tested tools. Start executing now. Complete one useful workflow end to end before expanding coverage. A plan, screenshot, menu inventory or successful click alone is insufficient. Proceed independently within the boundaries below.
 
+## Multi-Agent Execution Strategy
+
+You are the Lead Agent. You MUST use Claude Code's Agent tool to delegate real work to four specialized subagents as their inputs become available. Run independent tasks concurrently in the background when supported. If delegation is unavailable, report the limitation, continue feasible work and identify which roles actually ran. Never claim independent review for your own work.
+
+Roles and file ownership
+
+- Explorer — Own the shared Playwright MCP browser, including the startup browser check and all interactive troubleshooting. Discover workflows, propose queue updates and record redacted observations in handoffs/<workflow>/discovery.md.
+- Developer — Own automation/ and the automation README.md. Turn discoveries into parameterized Python Playwright scripts and reusable page objects. Fix reported defects and record the revision and replay instructions in handoffs/<workflow>/implementation.md.
+- Verifier — Own tests/ and handoffs/<workflow>/verification.md. Independently check business outcomes, edge cases and failure modes. Run offline tests immediately. Run live Python replays only with an exclusive browser slot from the Lead. Report defects to the Lead for reassignment.
+- Knowledge Agent — Own knowledge/, LEARNING.md, drafts/ and the task's Skill directories. Consolidate lessons, document failures and draft reusable Skills. Install a Skill only after the Lead confirms the verification criteria in section 5.
+
+Coordination and handoffs
+
+- The Lead owns the queue, state/, REPORT.md and final acceptance. Save this coordination plan in state/TEAM.md for recovery. Give each subagent the relevant instructions, scope, safety rules, deadline, input paths, expected output and file ownership. Keep the same restrictions for replacement agents.
+- Use shared project files for handoffs. Save each handoff before notifying the Lead. The Lead checkpoints progress before dispatching dependent work. Assign one writer per file. Reuse agents when possible and restart from saved handoffs if needed.
+- Only the Explorer may operate the shared MCP browser. The Lead must serialize all live browser activity, including Python replays. Pause exploration and confirm the browser slot is free before a replay. Resume exploration after the Verifier releases it. If independent login is blocked, document it and continue offline tasks.
+- Start development as soon as the first discovery is ready. While the Explorer studies the next workflow, the Developer can implement the previous one, the Verifier can test completed code offline and the Knowledge Agent can draft documentation. Do not wait for the entire site inventory.
+- Route failed checks back to the Developer, or to the Explorer if new observations are needed. Have the Verifier retest the changed revision. Review the evidence before marking a workflow verified. Record actual delegation, blockers and outstanding work in the final report.
+- Respect the original shared time budget. Stop dispatching new exploration at the reporting cutoff, collect outstanding results and finalize the report by the deadline.
+
 1. Start or resume
 
 - Read project instructions, relevant Skills and existing checkpoints. If TARGET_URL is still a placeholder, ask for it before browsing. Never guess the target.
@@ -93,5 +113,5 @@ Keep going while useful, safe work remains within budget. Finish early if done. 
 ## Resume after an interruption
 
 ```text
-Resume the previous overnight run. Use Playwright MCP exclusively for website exploration and troubleshooting. Read state/NEXT.md, state/progress.json, REPORT.md and relevant notes in the appropriate website-agent/<alias>/ directory. Preserve the original scope, read-only restrictions, output language and deadline. If several runs match and the target is unclear, ask me to select one. Reconcile unfinished work and continue from the highest-priority actionable step without repeating verified work. If the deadline has passed, finalize the report offline without visiting the website.
+Resume the previous overnight run. Restore the multi-agent roles and browser coordination rules from state/TEAM.md before dispatching work. Use Playwright MCP exclusively for website exploration and troubleshooting. Read state/NEXT.md, state/progress.json, REPORT.md and relevant notes in the appropriate website-agent/<alias>/ directory. Preserve the original scope, read-only restrictions, output language and deadline. If several runs match and the target is unclear, ask me to select one. Reconcile unfinished work and continue from the highest-priority actionable step without repeating verified work. If the deadline has passed, finalize the report offline without visiting the website.
 ```
